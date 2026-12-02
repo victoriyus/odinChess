@@ -3,8 +3,7 @@ package main
 import "core:fmt"
 import sdl "vendor:sdl3"
 
-WINDOW_WIDTH :: 1280
-WINDOW_HEIGHT :: 720
+import "globals"
 
 main :: proc() {
 	if !sdl.Init({.VIDEO}) {
@@ -17,8 +16,8 @@ main :: proc() {
 	renderer: ^sdl.Renderer
 	if !sdl.CreateWindowAndRenderer(
 		"Odin + SDL3",
-		WINDOW_WIDTH,
-		WINDOW_HEIGHT,
+		globals.window_width,
+		globals.window_height,
 		{.RESIZABLE},
 		&window,
 		&renderer,
