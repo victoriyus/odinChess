@@ -3,6 +3,7 @@ package main
 import "core:fmt"
 import sdl "vendor:sdl3"
 
+import "gameObjects"
 import "globals"
 
 main :: proc() {
@@ -11,6 +12,9 @@ main :: proc() {
 		return
 	}
 	defer sdl.Quit()
+
+	board := gameObjects.initBoard()
+	//gameObjects.printBoard(board)
 
 	window: ^sdl.Window
 	renderer: ^sdl.Renderer
