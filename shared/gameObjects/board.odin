@@ -1,5 +1,7 @@
 package gameObjects
 
+import "../globals"
+
 import "core:fmt"
 import "core:strconv"
 import "core:unicode"
@@ -48,7 +50,8 @@ interpretFEN :: proc(fen: string) -> [8][8]^Piece {
 
 			if unicode.is_alpha(rune(fen[stringIndex])) {
 
-				team := unicode.is_lower(rune(fen[stringIndex])) ? teamID.black : teamID.white
+				team :=
+					unicode.is_lower(rune(fen[stringIndex])) ? globals.teamID.black : globals.teamID.white
 
 				switch unicode.to_lower(rune(fen[stringIndex])) {
 

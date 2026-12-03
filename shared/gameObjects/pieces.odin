@@ -1,5 +1,7 @@
 package gameObjects
 
+import "../globals"
+
 @(private)
 pieceIDs :: enum {
 	king,
@@ -11,19 +13,13 @@ pieceIDs :: enum {
 }
 
 @(private)
-teamID :: enum {
-	white,
-	black,
-}
-
-@(private)
 pieceValues: []u8 = {0, 1, 3, 3, 5, 9}
 
 Piece :: struct {
 	tile:  [2]u8,
 	ID:    pieceIDs,
 	value: u8,
-	team:  teamID,
+	team:  globals.teamID,
 }
 
 /*
@@ -35,7 +31,7 @@ Piece :: struct {
 */
 pieces: [62]Maybe(Piece)
 
-createPiece :: proc(pieceID: pieceIDs, pieceTeam: teamID, row: u8, col: u8) -> Piece {
+createPiece :: proc(pieceID: pieceIDs, pieceTeam: globals.teamID, row: u8, col: u8) -> Piece {
 
 	piece: Piece
 
