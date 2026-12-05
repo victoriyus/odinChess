@@ -2,12 +2,11 @@ package gameObjects
 
 import "../globals"
 
-@(private)
-pieceIDs :: enum {
+pieceIDs :: enum u8 {
 	king,
 	pawn,
-	bishop,
 	knight,
+	bishop,
 	rook,
 	queen,
 }

@@ -3,8 +3,8 @@ package main
 import "core:fmt"
 import sdl "vendor:sdl3"
 
-import "gameObjects"
-import "globals"
+import "../shared/gameObjects"
+import "../shared/globals"
 
 main :: proc() {
 	if !sdl.Init({.VIDEO}) {
@@ -14,7 +14,7 @@ main :: proc() {
 	defer sdl.Quit()
 
 	board := gameObjects.initBoard()
-	//gameObjects.printBoard(board)
+	gameObjects.printBoard(board)
 
 	window: ^sdl.Window
 	renderer: ^sdl.Renderer
