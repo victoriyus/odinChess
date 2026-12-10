@@ -3,6 +3,7 @@ package main
 import "core:fmt"
 import sdl "vendor:sdl3"
 
+import "../shared/gameLogic"
 import "../shared/gameObjects"
 import "../shared/globals"
 import "draw"
@@ -14,7 +15,7 @@ main :: proc() {
 	}
 	defer sdl.Quit()
 
-	board := gameObjects.initBoard()
+	gameObjects.initBoard()
 
 	window: ^sdl.Window
 	renderer: ^sdl.Renderer
@@ -39,7 +40,9 @@ main :: proc() {
 	last := sdl.GetTicksNS()
 
 	draw.init(renderer)
-	//gameObjects.printBoard(board)
+	//gameObjects.printBoard()
+
+	fmt.println("KING MOVES:", gameLogic.getKingMoves(gameObjects.board.tiles[0][4]^))
 
 	main_loop: for {
 

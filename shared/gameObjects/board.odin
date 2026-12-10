@@ -5,21 +5,20 @@ import "../globals"
 import "core:fmt"
 import "core:strconv"
 import "core:unicode"
-DEFAULT_POSITION :: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+DEFAULT_POSITION :: "rnbqkbnr/pppp1ppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 
 Board :: struct {
 	tiles: [8][8]^Piece,
 }
 
-initBoard :: proc() -> Board {
+board: Board
 
-	board: Board
+initBoard :: proc() {
+
 	board.tiles = interpretFEN(DEFAULT_POSITION)
-
-	return board
 }
 
-printBoard :: proc(board: Board) {
+printBoard :: proc() {
 
 	for row in board.tiles {
 
