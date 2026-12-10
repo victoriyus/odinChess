@@ -5,7 +5,7 @@ import "../globals"
 import "core:fmt"
 import "core:strconv"
 import "core:unicode"
-DEFAULT_POSITION :: "rnbqkbnr/pppp1ppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+DEFAULT_POSITION :: "rnbqkbnr/8/8/p7/8/8/8/RNBQKBNR w KQkq - 0 1"
 
 Board :: struct {
 	tiles: [8][8]^Piece,
@@ -56,17 +56,17 @@ interpretFEN :: proc(fen: string) -> [8][8]^Piece {
 				switch unicode.to_lower(rune(fen[stringIndex])) {
 
 				case 'p':
-					pieces[pieceIndex] = createPiece(pieceIDs.pawn, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.pawn, team, row, col)
 				case 'k':
-					pieces[pieceIndex] = createPiece(pieceIDs.king, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.king, team, row, col)
 				case 'b':
-					pieces[pieceIndex] = createPiece(pieceIDs.bishop, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.bishop, team, row, col)
 				case 'n':
-					pieces[pieceIndex] = createPiece(pieceIDs.knight, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.knight, team, row, col)
 				case 'r':
-					pieces[pieceIndex] = createPiece(pieceIDs.rook, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.rook, team, row, col)
 				case 'q':
-					pieces[pieceIndex] = createPiece(pieceIDs.queen, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.queen, team, row, col)
 				}
 
 				currentPiece, ok := &pieces[pieceIndex].?

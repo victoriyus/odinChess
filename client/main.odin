@@ -42,8 +42,6 @@ main :: proc() {
 	draw.init(renderer)
 	//gameObjects.printBoard()
 
-	fmt.println("KING MOVES:", gameLogic.getKingMoves(gameObjects.board.tiles[0][4]^))
-
 	main_loop: for {
 
 		now := sdl.GetTicksNS()
@@ -56,6 +54,13 @@ main :: proc() {
 			case .QUIT:
 				break main_loop
 			case .KEY_DOWN:
+				/*
+				if event.key.scancode == .W {
+					fmt.println(gameLogic.getBishopMoves(gameObjects.board.tiles[0][2]^))
+					fmt.println(gameLogic.getQueenMoves(gameObjects.board.tiles[0][3]^))
+					fmt.println(gameLogic.getRookMoves(gameObjects.board.tiles[0][0]^))
+				}
+				*/
 				if event.key.scancode == .ESCAPE {
 					break main_loop
 				}

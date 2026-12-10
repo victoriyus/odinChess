@@ -16,7 +16,7 @@ pieceIDs :: enum u8 {
 pieceValues: []u8 = {0, 1, 3, 3, 5, 9}
 
 Piece :: struct {
-	tile:  [2]u8,
+	tile:  [2]int,
 	ID:    pieceIDs,
 	value: u8,
 	team:  globals.teamID,
@@ -32,7 +32,7 @@ Piece :: struct {
 */
 pieces: [62]Maybe(Piece)
 
-createPiece :: proc(pieceID: pieceIDs, pieceTeam: globals.teamID, row: u8, col: u8) -> Piece {
+createPiece :: proc(pieceID: pieceIDs, pieceTeam: globals.teamID, row: int, col: int) -> Piece {
 
 	piece: Piece
 

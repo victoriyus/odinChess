@@ -7,7 +7,31 @@ import "core:fmt"
 @(private)
 turn: globals.teamID
 
-move :: proc(piece: ^gameObjects.Piece, tile: [2]u8) -> bool {
+@(private)
+directionNames :: enum {
+	up,
+	down,
+	left,
+	right,
+	upLeft,
+	upRight,
+	downLeft,
+	downRight,
+}
+
+@(private)
+directions := [directionNames][2]int {
+	.up        = {-1, 0},
+	.down      = {1, 0},
+	.left      = {0, -1},
+	.right     = {0, 1},
+	.upLeft    = {-1, -1},
+	.upRight   = {-1, 1},
+	.downLeft  = {1, -1},
+	.downRight = {1, 1},
+}
+
+move :: proc(piece: ^gameObjects.Piece, tile: [2]int) -> bool {
 
 	possibleMoves := getPossibleMoves(piece^)
 
@@ -34,9 +58,9 @@ move :: proc(piece: ^gameObjects.Piece, tile: [2]u8) -> bool {
 }
 
 @(private)
-getPossibleMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]u8 {
+getPossibleMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 
-	moves: [dynamic][2]u8
+	moves: [dynamic][2]int
 
 	switch piece.ID {
 
@@ -44,6 +68,7 @@ getPossibleMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]u8 {
 		moves = getKingMoves(piece)
 	case gameObjects.pieceIDs.pawn:
 	case gameObjects.pieceIDs.bishop:
+		moves = getBishopMoves(piece)
 	case gameObjects.pieceIDs.knight:
 	case gameObjects.pieceIDs.rook:
 	case gameObjects.pieceIDs.queen:
@@ -54,41 +79,6 @@ getPossibleMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]u8 {
 
 }
 
-getKingMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]u8 {
-
-	moves: [dynamic][2]u8
-	sameTeam: bool
-
-	for row in int(piece.tile[0]) - 1 ..< int(piece.tile[0]) + 2 {
-
-		for col in int(piece.tile[1]) - 1 ..< int(piece.tile[1]) + 2 {
-
-			sameTeam = false
-
-			if inBounds(row, col) {
-
-				if gameObjects.board.tiles[row][col] != nil {
-
-					sameTeam = gameObjects.board.tiles[row][col].team == piece.team
-
-				}
-
-				if !sameTeam && !isDangerousTile() && !isPinned() {
-
-					append(&moves, {u8(row), u8(col)})
-
-				}
-
-			}
-
-
-		}
-
-	}
-
-	return moves
-
-}
 
 @(private)
 isDangerousTile :: proc() -> bool {
@@ -114,5 +104,55 @@ inBounds :: proc(row: int, col: int) -> bool {
 	}
 
 	return false
+
+}
+
+@(private)
+isSameTeam :: proc(piece: gameObjects.Piece, row: int, col: int) -> bool {
+
+	if gameObjects.board.tiles[row][col].team == piece.team {
+
+		return true
+
+	}
+
+	return false
+
+}
+
+
+@(private)
+traverseDirection :: proc(piece: gameObjects.Piece, direction: [2]int) -> [dynamic][2]int {
+
+	moves: [dynamic][2]int
+
+	currentRow := piece.tile[0]
+	currentCol := piece.tile[1]
+
+	for inBounds(currentRow + direction[0], currentCol + direction[1]) {
+
+
+		currentRow += direction[0]
+		currentCol += direction[1]
+
+		if gameObjects.board.tiles[currentRow][currentCol] == nil {
+
+			append(&moves, {currentRow, currentCol})
+
+		} else {
+
+			if !isSameTeam(piece, currentRow, currentCol) {
+
+				append(&moves, {currentRow, currentCol})
+
+			}
+
+			break
+
+		}
+
+	}
+
+	return moves
 
 }
