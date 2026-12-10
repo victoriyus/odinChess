@@ -63,32 +63,3 @@ getLegalMoves :: proc(piece: Piece) -> [dynamic][2]int {
 
 }
 */
-
-draw :: proc(piece: Piece) -> bool {
-
-
-	return true
-
-}
-
-move :: proc(piece: Piece, tile: [2]int) -> bool {
-
-	return true
-
-}
-
-@(private)
-getPossibleMoves :: proc(piece_id: pieceIDs) {
-
-	switch piece_id {
-
-	case pieceIDs.king:
-	case pieceIDs.pawn:
-	case pieceIDs.bishop:
-	case pieceIDs.knight:
-	case pieceIDs.rook:
-	case pieceIDs.queen:
-
-	}
-
-}
