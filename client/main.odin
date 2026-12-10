@@ -7,6 +7,7 @@ import "../shared/gameLogic"
 import "../shared/gameObjects"
 import "../shared/globals"
 import "draw"
+import "input"
 
 main :: proc() {
 	if !sdl.Init({.VIDEO}) {
@@ -64,6 +65,16 @@ main :: proc() {
 				if event.key.scancode == .ESCAPE {
 					break main_loop
 				}
+			case .MOUSE_BUTTON_DOWN:
+				if globals.mouseDown == false {
+
+					globals.mouseDown = true
+					input.processMouse(event.button.x, event.button.y)
+
+				}
+			case .MOUSE_BUTTON_UP:
+				globals.mouseDown = false
+
 			}
 		}
 

@@ -39,21 +39,37 @@ move :: proc(piece: ^gameObjects.Piece, tile: [2]int) -> bool {
 
 		if move == tile {
 
+			if gameObjects.board.tiles[tile[0]][tile[1]] != nil {
+
+				deletePieceByPointer(gameObjects.board.tiles[tile[0]][tile[1]])
+
+			}
 			gameObjects.board.tiles[piece.tile[0]][piece.tile[1]] = nil
 			piece.tile = move
 			gameObjects.board.tiles[tile[0]][tile[1]] = piece
 
 			return true
 
-		} else {
-
-			fmt.println(move, tile)
-
 		}
 
 	}
 
 	return false
+
+}
+
+@(private)
+deletePieceByPointer :: proc(piece: ^gameObjects.Piece) {
+
+	for &slot in gameObjects.pieces {
+
+		if pointer, ok := &slot.?; ok && pointer == piece {
+
+			slot = nil
+
+		}
+
+	}
 
 }
 
@@ -67,11 +83,15 @@ getPossibleMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 	case gameObjects.pieceIDs.king:
 		moves = getKingMoves(piece)
 	case gameObjects.pieceIDs.pawn:
+		moves = getPawnMoves(piece)
 	case gameObjects.pieceIDs.bishop:
 		moves = getBishopMoves(piece)
 	case gameObjects.pieceIDs.knight:
+		moves = getKnightMoves(piece)
 	case gameObjects.pieceIDs.rook:
+		moves = getRookMoves(piece)
 	case gameObjects.pieceIDs.queen:
+		moves = getQueenMoves(piece)
 
 	}
 

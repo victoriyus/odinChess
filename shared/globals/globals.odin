@@ -7,3 +7,8 @@ teamID :: enum {
 	white,
 	black,
 }
+
+selectedTile: [2]int
+isSelectedTile := false
+
+mouseDown := false

@@ -31,6 +31,8 @@ Piece :: struct {
 15 possible captured white pieces
 */
 pieces: [62]Maybe(Piece)
+takenPiecesWhite: [16]Maybe(Piece)
+takenPiecesBlack: [16]Maybe(Piece)
 
 createPiece :: proc(pieceID: pieceIDs, pieceTeam: globals.teamID, row: int, col: int) -> Piece {
 

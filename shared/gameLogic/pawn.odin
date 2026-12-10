@@ -3,7 +3,7 @@ package gameLogic
 import "../gameObjects"
 import "../globals"
 
-getPawnMoves :: proc(piece: gameObjects.Piece) {
+getPawnMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 
 	moves: [dynamic][2]int
 	rowOffset: int
@@ -40,11 +40,15 @@ getPawnMoves :: proc(piece: gameObjects.Piece) {
 
 	if gameObjects.board.tiles[piece.tile[0] + rowOffset][piece.tile[1]] == nil {
 
-		append(&moves, {piece.tile[0] + rowOffset, piece.tile[1]})
+		if inBounds(piece.tile[0] + rowOffset, piece.tile[1]) {
+			append(&moves, {piece.tile[0] + rowOffset, piece.tile[1]})
+		}
 
 	}
 
 	// en passant
 	//@TODO
+
+	return moves
 
 }
