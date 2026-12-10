@@ -41,6 +41,7 @@ interpretFEN :: proc(fen: string) -> [8][8]^Piece {
 	tiles: [8][8]^Piece
 
 	stringIndex := 0
+	pieceIndex := 0
 
 	for row := 0; row < 8; row += 1 {
 
@@ -56,22 +57,24 @@ interpretFEN :: proc(fen: string) -> [8][8]^Piece {
 				switch unicode.to_lower(rune(fen[stringIndex])) {
 
 				case 'p':
-					pieces[stringIndex] = createPiece(pieceIDs.pawn, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.pawn, team, u8(row), u8(col))
 				case 'k':
-					pieces[stringIndex] = createPiece(pieceIDs.king, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.king, team, u8(row), u8(col))
 				case 'b':
-					pieces[stringIndex] = createPiece(pieceIDs.bishop, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.bishop, team, u8(row), u8(col))
 				case 'n':
-					pieces[stringIndex] = createPiece(pieceIDs.knight, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.knight, team, u8(row), u8(col))
 				case 'r':
-					pieces[stringIndex] = createPiece(pieceIDs.rook, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.rook, team, u8(row), u8(col))
 				case 'q':
-					pieces[stringIndex] = createPiece(pieceIDs.queen, team, u8(row), u8(col))
+					pieces[pieceIndex] = createPiece(pieceIDs.queen, team, u8(row), u8(col))
 				}
 
-				currentPiece, ok := &pieces[stringIndex].?
+				currentPiece, ok := &pieces[pieceIndex].?
 
 				tiles[row][col] = ok ? currentPiece : nil
+
+				pieceIndex += 1
 
 			} else if unicode.is_number(rune(fen[stringIndex])) {
 

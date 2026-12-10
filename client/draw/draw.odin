@@ -1,0 +1,159 @@
+package draw
+
+import "../../shared/gameObjects"
+import "../../shared/globals"
+import "core:fmt"
+import sdl3 "vendor:sdl3"
+import image "vendor:sdl3/image"
+
+@(private)
+board: ^sdl3.Texture
+@(private)
+boardRect: sdl3.FRect = {f32(globals.window_width) / 8, 0, 480, 480}
+@(private)
+drawRect: sdl3.FRect
+
+
+@(private)
+pieceNames :: enum {
+	whiteKing,
+	whitePawn,
+	whiteKnight,
+	whiteBishop,
+	whiteRook,
+	whiteQueen,
+	blackKing,
+	blackPawn,
+	blackKnight,
+	blackBishop,
+	blackRook,
+	blackQueen,
+}
+
+@(private)
+pieceImagePaths := [pieceNames]cstring {
+	.whiteKing   = "assets/pieces_png/white-king.png",
+	.whitePawn   = "assets/pieces_png/white-pawn.png",
+	.whiteKnight = "assets/pieces_png/white-knight.png",
+	.whiteBishop = "assets/pieces_png/white-bishop.png",
+	.whiteRook   = "assets/pieces_png/white-rook.png",
+	.whiteQueen  = "assets/pieces_png/white-queen.png",
+	.blackKing   = "assets/pieces_png/black-king.png",
+	.blackPawn   = "assets/pieces_png/black-pawn.png",
+	.blackKnight = "assets/pieces_png/black-knight.png",
+	.blackBishop = "assets/pieces_png/black-bishop.png",
+	.blackRook   = "assets/pieces_png/black-rook.png",
+	.blackQueen  = "assets/pieces_png/black-queen.png",
+}
+
+@(private)
+pieceImages: [pieceNames]^sdl3.Texture
+
+init :: proc(renderer: ^sdl3.Renderer) {
+
+	board = initTexture(renderer, "assets/board.png")
+
+	for name in pieceNames {
+
+		pieceImages[name] = initTexture(renderer, pieceImagePaths[name])
+
+	}
+
+	for &piece in gameObjects.pieces {
+
+		piece, ok := &piece.?
+
+		if ok {
+
+			if piece.team == globals.teamID.white {
+
+				switch piece.ID {
+
+				case gameObjects.pieceIDs.king:
+					piece.image = pieceImages[pieceNames.whiteKing]
+				case gameObjects.pieceIDs.pawn:
+					piece.image = pieceImages[pieceNames.whitePawn]
+				case gameObjects.pieceIDs.knight:
+					piece.image = pieceImages[pieceNames.whiteKnight]
+				case gameObjects.pieceIDs.bishop:
+					piece.image = pieceImages[pieceNames.whiteBishop]
+				case gameObjects.pieceIDs.rook:
+					piece.image = pieceImages[pieceNames.whiteRook]
+				case gameObjects.pieceIDs.queen:
+					piece.image = pieceImages[pieceNames.whiteQueen]
+
+				}
+
+			} else {
+
+				switch piece.ID {
+
+				case gameObjects.pieceIDs.king:
+					piece.image = pieceImages[pieceNames.blackKing]
+				case gameObjects.pieceIDs.pawn:
+					piece.image = pieceImages[pieceNames.blackPawn]
+				case gameObjects.pieceIDs.knight:
+					piece.image = pieceImages[pieceNames.blackKnight]
+				case gameObjects.pieceIDs.bishop:
+					piece.image = pieceImages[pieceNames.blackBishop]
+				case gameObjects.pieceIDs.rook:
+					piece.image = pieceImages[pieceNames.blackRook]
+				case gameObjects.pieceIDs.queen:
+					piece.image = pieceImages[pieceNames.blackQueen]
+
+				}
+
+			}
+
+			//fmt.println("initialized piece with image:", piece.image)
+
+			//fmt.println(piece.image)
+
+		}
+
+
+	}
+
+}
+
+draw :: proc(renderer: ^sdl3.Renderer) {
+
+	sdl3.RenderTexture(renderer, board, nil, &boardRect)
+
+	for i in 0 ..< 32 {
+
+		piece, ok := gameObjects.pieces[i].?
+
+		if ok {
+
+			//fmt.println("piece image:", piece.image)
+
+			drawRect = {
+				f32(piece.tile[1]) * 60 + f32(globals.window_width) / 8,
+				f32(piece.tile[0]) * 60,
+				60,
+				60,
+			}
+
+			sdl3.RenderTexture(renderer, piece.image, nil, &drawRect)
+
+		}
+
+	}
+
+}
+
+@(private)
+initTexture :: proc(renderer: ^sdl3.Renderer, texturePath: cstring) -> ^sdl3.Texture {
+
+	texture := image.LoadTexture(renderer, texturePath)
+
+	if texture == nil {
+
+		fmt.printf("Couldn't init", texturePath)
+
+	}
+
+	return texture
+
+}

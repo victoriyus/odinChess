@@ -1,7 +1,7 @@
 package globals
 
-window_width: i32 = 1280
-window_height: i32 = 720
+window_width: i32 = 640
+window_height: i32 = 480
 
 teamID :: enum {
 	white,

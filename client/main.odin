@@ -5,6 +5,7 @@ import sdl "vendor:sdl3"
 
 import "../shared/gameObjects"
 import "../shared/globals"
+import "draw"
 
 main :: proc() {
 	if !sdl.Init({.VIDEO}) {
@@ -14,7 +15,6 @@ main :: proc() {
 	defer sdl.Quit()
 
 	board := gameObjects.initBoard()
-	gameObjects.printBoard(board)
 
 	window: ^sdl.Window
 	renderer: ^sdl.Renderer
@@ -22,7 +22,8 @@ main :: proc() {
 		"Odin + SDL3",
 		globals.window_width,
 		globals.window_height,
-		{.RESIZABLE},
+		//{.RESIZABLE},
+		{},
 		&window,
 		&renderer,
 	) {
@@ -36,6 +37,9 @@ main :: proc() {
 	sdl.SetRenderVSync(renderer, 1)
 
 	last := sdl.GetTicksNS()
+
+	draw.init(renderer)
+	//gameObjects.printBoard(board)
 
 	main_loop: for {
 
@@ -57,6 +61,7 @@ main :: proc() {
 
 		sdl.SetRenderDrawColor(renderer, 24, 24, 32, 255)
 		sdl.RenderClear(renderer)
+		draw.draw(renderer)
 		sdl.RenderPresent(renderer)
 	}
 }

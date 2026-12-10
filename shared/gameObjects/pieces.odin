@@ -1,6 +1,7 @@
 package gameObjects
 
 import "../globals"
+import "vendor:sdl3"
 
 pieceIDs :: enum u8 {
 	king,
@@ -19,6 +20,7 @@ Piece :: struct {
 	ID:    pieceIDs,
 	value: u8,
 	team:  globals.teamID,
+	image: ^sdl3.Texture,
 }
 
 /*
