@@ -16,12 +16,13 @@ pieceIDs :: enum u8 {
 pieceValues: []u8 = {0, 1, 3, 3, 5, 9}
 
 Piece :: struct {
-	tile:  [2]int,
-	ID:    pieceIDs,
-	value: u8,
-	team:  globals.teamID,
-	image: ^sdl3.Texture,
-	index: int,
+	tile:     [2]int,
+	ID:       pieceIDs,
+	value:    u8,
+	team:     globals.teamID,
+	image:    ^sdl3.Texture,
+	index:    int,
+	hasMoved: bool,
 }
 
 /*
@@ -50,6 +51,7 @@ createPiece :: proc(
 	piece.tile = {row, col}
 	piece.team = pieceTeam
 	piece.index = index
+	piece.hasMoved = false
 
 	return piece
 

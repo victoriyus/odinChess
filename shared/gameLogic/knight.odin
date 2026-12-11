@@ -2,17 +2,6 @@ package gameLogic
 
 import "../gameObjects"
 
-@(private = "file")
-knightDirections: [8][2]int = {
-	{2, 1},
-	{2, -1},
-	{-2, 1},
-	{-2, -1},
-	{1, 2},
-	{1, -2},
-	{-1, 2},
-	{-1, -2},
-}
 
 getKnightMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 

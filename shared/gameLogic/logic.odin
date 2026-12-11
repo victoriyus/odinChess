@@ -31,6 +31,18 @@ directions := [directionNames][2]int {
 	.downRight = {1, 1},
 }
 
+@(private)
+knightDirections: [8][2]int = {
+	{2, 1},
+	{2, -1},
+	{-2, 1},
+	{-2, -1},
+	{1, 2},
+	{1, -2},
+	{-1, 2},
+	{-1, -2},
+}
+
 move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 
 	possibleMoves := getPossibleMoves(piece^)
@@ -41,14 +53,59 @@ move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 
 			targetPiece := gameObjects.board.tiles[targetTile[0]][targetTile[1]]
 
+			// check if castling
+			if piece.ID == gameObjects.pieceIDs.king {
+
+				//fmt.println("king move")
+
+				// castle left
+				if targetTile[1] == 2 && piece.tile[1] == 4 {
+
+					move(gameObjects.board.tiles[piece.tile[0]][0], {piece.tile[0], 3})
+
+				} /* else {
+
+					fmt.println(
+						"not castling left. targetTile[1]:",
+						targetTile[1],
+						"piece.tile[1]:",
+						piece.tile[1],
+					)
+
+				}*/
+
+				// castle right
+				if targetTile[1] == 6 && piece.tile[1] == 4 {
+
+					move(gameObjects.board.tiles[piece.tile[0]][7], {piece.tile[0], 5})
+
+				} /* else {
+
+					fmt.println(
+						"not castling right. targetTile[1]:",
+						targetTile[1],
+						"piece.tile[1]:",
+						piece.tile[1],
+					)
+
+				}*/
+
+			}
+
+			// capture if a piece is on that tile
 			if targetPiece != nil {
 
 				gameObjects.pieces[targetPiece.index] = nil
 
 			}
+
+			// set old tile to nil and new tile to piece pointer
 			gameObjects.board.tiles[piece.tile[0]][piece.tile[1]] = nil
 			piece.tile = possibleMove
 			gameObjects.board.tiles[targetTile[0]][targetTile[1]] = piece
+
+
+			piece.hasMoved = true
 
 			return true
 
@@ -88,7 +145,27 @@ getPossibleMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 
 
 @(private)
-isDangerousTile :: proc() -> bool {
+isDangerousTile :: proc(team: globals.teamID, row: int, col: int) -> bool {
+
+	for direction in directions {
+
+		if isDirectionDangerous(row, col, direction, team) {
+
+			return true
+
+		}
+
+	}
+
+	for direction in knightDirections {
+
+		if isDirectionDangerous(row, col, direction, team) {
+
+			return true
+
+		}
+
+	}
 
 	return false
 
@@ -115,16 +192,49 @@ inBounds :: proc(row: int, col: int) -> bool {
 }
 
 @(private)
-isSameTeam :: proc(piece: gameObjects.Piece, row: int, col: int) -> bool {
+isSameTeamPiece :: proc(piece: gameObjects.Piece, row: int, col: int) -> bool {
 
-	if gameObjects.board.tiles[row][col].team == piece.team {
+	otherPiece := gameObjects.board.tiles[row][col]
 
-		return true
+	if otherPiece != nil {
+
+		if gameObjects.board.tiles[row][col].team == piece.team {
+
+			return true
+
+		}
 
 	}
 
+
 	return false
 
+}
+
+@(private)
+isSameTeamTeam :: proc(team: globals.teamID, row: int, col: int) -> bool {
+
+	otherPiece := gameObjects.board.tiles[row][col]
+
+	if otherPiece != nil {
+
+		if gameObjects.board.tiles[row][col].team == team {
+
+			return true
+
+		}
+
+	}
+
+
+	return false
+
+}
+
+@(private)
+isSameTeam :: proc {
+	isSameTeamPiece,
+	isSameTeamTeam,
 }
 
 
@@ -162,4 +272,61 @@ traverseDirection :: proc(piece: gameObjects.Piece, direction: [2]int) -> [dynam
 
 	return moves
 
+}
+
+@(private)
+isDirectionDangerous :: proc(row: int, col: int, direction: [2]int, team: globals.teamID) -> bool {
+
+	currentRow := row
+	currentCol := col
+
+	for inBounds(currentRow + direction[0], currentCol + direction[1]) {
+
+		currentRow += direction[0]
+		currentCol += direction[1]
+
+		currentPiece := gameObjects.board.tiles[currentRow][currentCol]
+
+		if currentPiece != nil {
+
+			if !isSameTeam(team, currentRow, currentCol) {
+
+				switch abs(direction[0]) + abs(direction[1]) {
+
+				//diagonal
+				case 2:
+					if currentPiece.ID == gameObjects.pieceIDs.bishop ||
+					   currentPiece.ID == gameObjects.pieceIDs.queen {
+
+						return true
+
+					}
+
+				// straight
+				case 1:
+					if currentPiece.ID == gameObjects.pieceIDs.rook ||
+					   currentPiece.ID == gameObjects.pieceIDs.queen {
+
+						return true
+					}
+
+				// knight
+				case 3:
+					if currentPiece.ID == gameObjects.pieceIDs.knight {
+
+						return true
+					}
+
+				}
+
+
+			}
+
+			return false
+
+		}
+
+	}
+
+	return false
 }

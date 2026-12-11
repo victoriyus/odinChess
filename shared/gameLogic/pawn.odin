@@ -18,9 +18,28 @@ getPawnMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 
 	}
 
+	row: int
+	col: int
+
+	if (!piece.hasMoved) {
+
+		row = piece.tile[0] + rowOffset * 2
+		col = piece.tile[1]
+
+		if gameObjects.board.tiles[row][col] == nil {
+
+			if inBounds(row, col) {
+				append(&moves, {row, col})
+			}
+
+		}
+
+	}
+
+	// forward left && forward right
 	for col := piece.tile[1] - 1; col < piece.tile[1] + 2; col += 2 {
 
-		row := piece.tile[0] + rowOffset
+		row = piece.tile[0] + rowOffset
 
 		if inBounds(row, col) {
 
@@ -38,10 +57,13 @@ getPawnMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 
 	}
 
-	if gameObjects.board.tiles[piece.tile[0] + rowOffset][piece.tile[1]] == nil {
+	// forward 1
+	row = piece.tile[0] + rowOffset
+	col = piece.tile[1]
+	if gameObjects.board.tiles[row][col] == nil {
 
-		if inBounds(piece.tile[0] + rowOffset, piece.tile[1]) {
-			append(&moves, {piece.tile[0] + rowOffset, piece.tile[1]})
+		if inBounds(row, col) {
+			append(&moves, {row, col})
 		}
 
 	}
