@@ -21,6 +21,7 @@ Piece :: struct {
 	value: u8,
 	team:  globals.teamID,
 	image: ^sdl3.Texture,
+	index: int,
 }
 
 /*
@@ -34,7 +35,13 @@ pieces: [62]Maybe(Piece)
 takenPiecesWhite: [16]Maybe(Piece)
 takenPiecesBlack: [16]Maybe(Piece)
 
-createPiece :: proc(pieceID: pieceIDs, pieceTeam: globals.teamID, row: int, col: int) -> Piece {
+createPiece :: proc(
+	pieceID: pieceIDs,
+	pieceTeam: globals.teamID,
+	row: int,
+	col: int,
+	index: int,
+) -> Piece {
 
 	piece: Piece
 
@@ -42,6 +49,7 @@ createPiece :: proc(pieceID: pieceIDs, pieceTeam: globals.teamID, row: int, col:
 	piece.ID = pieceID
 	piece.tile = {row, col}
 	piece.team = pieceTeam
+	piece.index = index
 
 	return piece
 

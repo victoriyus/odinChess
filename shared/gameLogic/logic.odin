@@ -31,22 +31,24 @@ directions := [directionNames][2]int {
 	.downRight = {1, 1},
 }
 
-move :: proc(piece: ^gameObjects.Piece, tile: [2]int) -> bool {
+move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 
 	possibleMoves := getPossibleMoves(piece^)
 
-	for move in possibleMoves {
+	for possibleMove in possibleMoves {
 
-		if move == tile {
+		if possibleMove == targetTile {
 
-			if gameObjects.board.tiles[tile[0]][tile[1]] != nil {
+			targetPiece := gameObjects.board.tiles[targetTile[0]][targetTile[1]]
 
-				deletePieceByPointer(gameObjects.board.tiles[tile[0]][tile[1]])
+			if targetPiece != nil {
+
+				gameObjects.pieces[targetPiece.index] = nil
 
 			}
 			gameObjects.board.tiles[piece.tile[0]][piece.tile[1]] = nil
-			piece.tile = move
-			gameObjects.board.tiles[tile[0]][tile[1]] = piece
+			piece.tile = possibleMove
+			gameObjects.board.tiles[targetTile[0]][targetTile[1]] = piece
 
 			return true
 
@@ -55,21 +57,6 @@ move :: proc(piece: ^gameObjects.Piece, tile: [2]int) -> bool {
 	}
 
 	return false
-
-}
-
-@(private)
-deletePieceByPointer :: proc(piece: ^gameObjects.Piece) {
-
-	for &slot in gameObjects.pieces {
-
-		if pointer, ok := &slot.?; ok && pointer == piece {
-
-			slot = nil
-
-		}
-
-	}
 
 }
 
