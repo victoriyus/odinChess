@@ -28,25 +28,42 @@ processMouse :: proc(mouseX: f32, mouseY: f32) {
 		if globals.selectedTile != {row, col} {
 
 			if gameObjects.board.tiles[globals.selectedTile[0]][globals.selectedTile[1]] != nil {
-				gameLogic.move(
+
+				if gameLogic.move(
 					gameObjects.board.tiles[globals.selectedTile[0]][globals.selectedTile[1]],
 					{row, col},
-				)
+				) {
+
+					globals.isSelectedTile = false
+
+				} else {
+
+					globals.selectedTile = {row, col}
+
+
+					gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
+						gameObjects.board.tiles[row][col]^,
+					)
+
+				}
 
 			}
 
 		}
 
-		globals.isSelectedTile = false
 
 	} else {
 
-		globals.isSelectedTile = true
-		globals.selectedTile = {row, col}
+		if gameObjects.board.tiles[row][col] != nil {
 
-		gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
-			gameObjects.board.tiles[row][col]^,
-		)
+			globals.isSelectedTile = true
+			globals.selectedTile = {row, col}
+
+			gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
+				gameObjects.board.tiles[row][col]^,
+			)
+
+		}
 
 	}
 
