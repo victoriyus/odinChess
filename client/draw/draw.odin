@@ -1,5 +1,6 @@
 package draw
 
+import "../../shared/gameLogic"
 import "../../shared/gameObjects"
 import "../../shared/globals"
 import "core:fmt"
@@ -15,6 +16,9 @@ drawRect: sdl3.FRect
 
 @(private)
 selectedPieceRect: sdl3.FRect = {f32(globals.window_width) / 8, 0, 60, 60}
+
+@(private)
+legalMovesRect: sdl3.FRect = {f32(globals.window_width) / 8, 0, 60, 60}
 
 
 @(private)
@@ -127,6 +131,9 @@ draw :: proc(renderer: ^sdl3.Renderer) {
 	// selectedPiece
 	drawSelectedTile(renderer)
 
+	// legal moves
+	drawLegalMoves(renderer)
+
 	for i in 0 ..< 32 {
 
 		piece, ok := gameObjects.pieces[i].?
@@ -175,6 +182,26 @@ drawSelectedTile :: proc(renderer: ^sdl3.Renderer) {
 
 		sdl3.SetRenderDrawColor(renderer, 255, 255, 0, 255)
 		sdl3.RenderFillRect(renderer, &selectedPieceRect)
+
+	}
+
+}
+
+@(private)
+drawLegalMoves :: proc(renderer: ^sdl3.Renderer) {
+
+	if globals.isSelectedTile {
+
+		for move in gameLogic.selectedPieceLegalMoves {
+
+			legalMovesRect.x = f32(globals.window_width) / 8 + f32(60 * move[1])
+			legalMovesRect.y = f32(60 * move[0])
+
+			sdl3.SetRenderDrawColor(renderer, 255, 255, 255, 255)
+			sdl3.RenderFillRect(renderer, &legalMovesRect)
+
+		}
+
 
 	}
 

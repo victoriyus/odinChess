@@ -44,6 +44,10 @@ processMouse :: proc(mouseX: f32, mouseY: f32) {
 		globals.isSelectedTile = true
 		globals.selectedTile = {row, col}
 
+		gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
+			gameObjects.board.tiles[row][col]^,
+		)
+
 	}
 
 }

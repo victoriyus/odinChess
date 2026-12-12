@@ -43,6 +43,8 @@ knightDirections: [8][2]int = {
 	{-1, -2},
 }
 
+selectedPieceLegalMoves: [dynamic][2]int
+
 move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 
 	possibleMoves := getPossibleMoves(piece^)
@@ -117,7 +119,6 @@ move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 
 }
 
-@(private)
 getPossibleMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 
 	moves: [dynamic][2]int
