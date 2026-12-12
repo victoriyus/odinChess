@@ -10,7 +10,12 @@ import image "vendor:sdl3/image"
 @(private)
 board: ^sdl3.Texture
 @(private)
-boardRect: sdl3.FRect = {f32(globals.window_width) / 8, 0, 480, 480}
+boardRect: sdl3.FRect = {
+	f32(globals.window_width) * 0.125,
+	0,
+	f32(globals.window_width) * 0.75,
+	f32(globals.window_height),
+}
 @(private)
 drawRect: sdl3.FRect
 
@@ -123,7 +128,33 @@ init :: proc(renderer: ^sdl3.Renderer) {
 
 }
 
+@(private)
+updateRects :: proc() {
+
+	boardRect = {
+		f32(globals.window_width) * 0.125,
+		0,
+		f32(globals.window_width) * 0.75,
+		f32(globals.window_height),
+	}
+
+}
+
 draw :: proc(renderer: ^sdl3.Renderer) {
+
+
+	//fmt.println("window width:", globals.window_width, "window height:", globals.window_height)
+
+	/*
+	fmt.println(
+		f32(globals.window_width) * 0.25,
+		0,
+		f32(globals.window_width) * 0.75,
+		f32(globals.window_height),
+	)
+	*/
+
+	updateRects()
 
 	// board
 	sdl3.RenderTexture(renderer, board, nil, &boardRect)
@@ -143,10 +174,11 @@ draw :: proc(renderer: ^sdl3.Renderer) {
 			//fmt.println("piece image:", piece.image)
 
 			drawRect = {
-				f32(piece.tile[1]) * 60 + f32(globals.window_width) / 8,
-				f32(piece.tile[0]) * 60,
-				60,
-				60,
+				f32(piece.tile[1]) * f32(globals.window_width) * 0.75 / 8 +
+				f32(globals.window_width) / 8,
+				f32(piece.tile[0]) * f32(globals.window_height) / 8,
+				f32(globals.window_width) * 0.75 / 8,
+				f32(globals.window_height) / 8,
 			}
 
 			sdl3.RenderTexture(renderer, piece.image, nil, &drawRect)
@@ -177,8 +209,11 @@ drawSelectedTile :: proc(renderer: ^sdl3.Renderer) {
 
 	if globals.isSelectedTile {
 
-		selectedPieceRect.x = f32(globals.window_width) / 8 + f32(60 * globals.selectedTile[1])
-		selectedPieceRect.y = f32(60 * globals.selectedTile[0])
+		selectedPieceRect.w = globals.window_width * 0.75 / 8
+		selectedPieceRect.h = globals.window_height / 8
+		selectedPieceRect.x =
+			globals.window_width / 8 + selectedPieceRect.w * f32(globals.selectedTile[1])
+		selectedPieceRect.y = selectedPieceRect.h * f32(globals.selectedTile[0])
 
 		sdl3.SetRenderDrawColor(renderer, 255, 255, 0, 255)
 		sdl3.RenderFillRect(renderer, &selectedPieceRect)
@@ -194,8 +229,10 @@ drawLegalMoves :: proc(renderer: ^sdl3.Renderer) {
 
 		for move in gameLogic.selectedPieceLegalMoves {
 
-			legalMovesRect.x = f32(globals.window_width) / 8 + f32(60 * move[1])
-			legalMovesRect.y = f32(60 * move[0])
+			legalMovesRect.w = globals.window_width * 0.75 / 8
+			legalMovesRect.h = globals.window_height / 8
+			legalMovesRect.x = globals.window_width / 8 + legalMovesRect.w * f32(move[1])
+			legalMovesRect.y = legalMovesRect.h * f32(move[0])
 
 			sdl3.SetRenderDrawColor(renderer, 255, 255, 255, 255)
 			sdl3.RenderFillRect(renderer, &legalMovesRect)

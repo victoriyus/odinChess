@@ -3,25 +3,31 @@ package input
 import "../../shared/gameLogic"
 import "../../shared/gameObjects"
 import "../../shared/globals"
+import "core:fmt"
 
 processMouse :: proc(mouseX: f32, mouseY: f32) {
 
 	//@TODO make this based off dynamic window size
-	xOffset := f32(globals.window_width / 8)
+	xOffset := globals.window_width / 8
 	yOffset := f32(0)
 
 	boardX := mouseX - xOffset
 	boardY := mouseY - yOffset
 
-	if boardX < 0 || boardX > 480 || boardY < 0 || boardY > 480 {
+	if boardX < 0 ||
+	   boardX > globals.window_width * 0.875 - xOffset ||
+	   boardY < 0 ||
+	   boardY > globals.window_height {
 
 		// Not board
 		return
 
 	}
 
-	row := int(mouseY / 60)
-	col := int((mouseX - xOffset) / 60)
+	row := int(mouseY / (globals.window_height / 8))
+	col := int((mouseX - xOffset) / (globals.window_width * 0.75 / 8))
+
+	//fmt.println("row:", row, "col:", col)
 
 	if globals.isSelectedTile == true {
 
@@ -40,10 +46,16 @@ processMouse :: proc(mouseX: f32, mouseY: f32) {
 
 					globals.selectedTile = {row, col}
 
+					if gameObjects.board.tiles[row][col] != nil {
 
-					gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
-						gameObjects.board.tiles[row][col]^,
-					)
+						gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
+							gameObjects.board.tiles[row][col]^,
+						)
+					} else {
+
+						globals.isSelectedTile = false
+
+					}
 
 				}
 

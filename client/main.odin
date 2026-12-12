@@ -22,10 +22,10 @@ main :: proc() {
 	renderer: ^sdl.Renderer
 	if !sdl.CreateWindowAndRenderer(
 		"Odin + SDL3",
-		globals.window_width,
-		globals.window_height,
-		//{.RESIZABLE},
-		{},
+		i32(globals.window_width),
+		i32(globals.window_height),
+		{.RESIZABLE},
+		//{},
 		&window,
 		&renderer,
 	) {
@@ -75,8 +75,15 @@ main :: proc() {
 			case .MOUSE_BUTTON_UP:
 				globals.mouseDown = false
 
+			case .WINDOW_RESIZED:
+				globals.window_width = f32(event.window.data1)
+				globals.window_height = f32(event.window.data2)
+
 			}
+
 		}
+
+		sdl.SetWindowAspectRatio(window, 640.0 / 480.0, 640.0 / 480.0)
 
 		sdl.SetRenderDrawColor(renderer, 24, 24, 32, 255)
 		sdl.RenderClear(renderer)
