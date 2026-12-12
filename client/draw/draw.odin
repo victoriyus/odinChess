@@ -13,6 +13,9 @@ boardRect: sdl3.FRect = {f32(globals.window_width) / 8, 0, 480, 480}
 @(private)
 drawRect: sdl3.FRect
 
+@(private)
+selectedPieceRect: sdl3.FRect = {f32(globals.window_width) / 8, 0, 60, 60}
+
 
 @(private)
 pieceNames :: enum {
@@ -118,7 +121,11 @@ init :: proc(renderer: ^sdl3.Renderer) {
 
 draw :: proc(renderer: ^sdl3.Renderer) {
 
+	// board
 	sdl3.RenderTexture(renderer, board, nil, &boardRect)
+
+	// selectedPiece
+	drawSelectedTile(renderer)
 
 	for i in 0 ..< 32 {
 
@@ -155,5 +162,20 @@ initTexture :: proc(renderer: ^sdl3.Renderer, texturePath: cstring) -> ^sdl3.Tex
 	}
 
 	return texture
+
+}
+
+@(private)
+drawSelectedTile :: proc(renderer: ^sdl3.Renderer) {
+
+	if globals.isSelectedTile {
+
+		selectedPieceRect.x = f32(globals.window_width) / 8 + f32(60 * globals.selectedTile[1])
+		selectedPieceRect.y = f32(60 * globals.selectedTile[0])
+
+		sdl3.SetRenderDrawColor(renderer, 255, 255, 0, 255)
+		sdl3.RenderFillRect(renderer, &selectedPieceRect)
+
+	}
 
 }
