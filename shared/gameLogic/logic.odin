@@ -160,7 +160,7 @@ isDangerousTile :: proc(team: globals.teamID, row: int, col: int) -> bool {
 
 	for direction in knightDirections {
 
-		if isDirectionDangerous(row, col, direction, team) {
+		if isKnightAttackingTile(row, col, direction, team) {
 
 			return true
 
@@ -173,7 +173,7 @@ isDangerousTile :: proc(team: globals.teamID, row: int, col: int) -> bool {
 }
 
 @(private)
-isPinned :: proc() -> bool {
+isPinned :: proc(piece: gameObjects.Piece) -> bool {
 
 	return false
 
@@ -275,6 +275,43 @@ traverseDirection :: proc(piece: gameObjects.Piece, direction: [2]int) -> [dynam
 
 }
 
+isKnightAttackingTile :: proc(
+	row: int,
+	col: int,
+	direction: [2]int,
+	team: globals.teamID,
+) -> bool {
+
+	if inBounds(row + direction[0], col + direction[1]) {
+
+		piece := gameObjects.board.tiles[row + direction[0]][col + direction[1]]
+
+		if piece != nil {
+
+			if !isSameTeam(team, row + direction[0], col + direction[1]) {
+
+				if piece.ID == gameObjects.pieceIDs.knight {
+
+					return true
+				} /*else {
+
+					fmt.println("opposing team piece attacking it but not a knight", row, col)
+
+				}*/
+
+
+			}
+
+			return false
+
+		}
+
+	}
+
+	return false
+
+}
+
 @(private)
 isDirectionDangerous :: proc(row: int, col: int, direction: [2]int, team: globals.teamID) -> bool {
 
@@ -311,15 +348,7 @@ isDirectionDangerous :: proc(row: int, col: int, direction: [2]int, team: global
 						return true
 					}
 
-				// knight
-				case 3:
-					if currentPiece.ID == gameObjects.pieceIDs.knight {
-
-						return true
-					}
-
 				}
-
 
 			}
 

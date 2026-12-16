@@ -31,7 +31,6 @@ getKingMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 				} /*else {
 
 
-
 					fmt.println(
 						"can't move king to tile:",
 						row,
@@ -43,8 +42,7 @@ getKingMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 					)
 
 
-				}
-				*/
+				}*/
 
 
 			}
