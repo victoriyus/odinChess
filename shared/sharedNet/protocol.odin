@@ -1,4 +1,4 @@
-package networking
+package sharedNet
 
 PROTOCOL :: enum u8 {
 	move,

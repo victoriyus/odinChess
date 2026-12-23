@@ -3,6 +3,7 @@ package input
 import "../../shared/gameLogic"
 import "../../shared/gameObjects"
 import "../../shared/globals"
+import "../logic"
 import "core:fmt"
 
 processMouse :: proc(mouseX: f32, mouseY: f32) {
@@ -35,18 +36,29 @@ processMouse :: proc(mouseX: f32, mouseY: f32) {
 
 			if gameObjects.board.tiles[globals.selectedTile[0]][globals.selectedTile[1]] != nil {
 
+				/*
 				if gameLogic.move(
 					gameObjects.board.tiles[globals.selectedTile[0]][globals.selectedTile[1]],
 					{row, col},
 				) {
 
 					globals.isSelectedTile = false
+				*/
+
+				if logic.move(
+					gameObjects.board.tiles[globals.selectedTile[0]][globals.selectedTile[1]],
+					{row, col},
+				) {
+
+					globals.isSelectedTile = false
+
 
 				} else {
 
 					globals.selectedTile = {row, col}
 
-					if gameObjects.board.tiles[row][col] != nil {
+					if gameObjects.board.tiles[row][col] != nil &&
+					   gameObjects.board.tiles[row][col].team == gameLogic.turn {
 
 						gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
 							gameObjects.board.tiles[row][col]^,
@@ -66,7 +78,8 @@ processMouse :: proc(mouseX: f32, mouseY: f32) {
 
 	} else {
 
-		if gameObjects.board.tiles[row][col] != nil {
+		if gameObjects.board.tiles[row][col] != nil &&
+		   gameObjects.board.tiles[row][col].team == gameLogic.turn {
 
 			globals.isSelectedTile = true
 			globals.selectedTile = {row, col}

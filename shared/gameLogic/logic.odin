@@ -4,8 +4,7 @@ import "../gameObjects"
 import "../globals"
 import "core:fmt"
 
-@(private)
-turn: globals.teamID
+turn := globals.teamID.white
 
 @(private)
 directionNames :: enum {
@@ -116,6 +115,7 @@ move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 
 			piece.hasMoved = true
 
+
 			return true
 
 		}
@@ -123,6 +123,20 @@ move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 	}
 
 	return false
+
+}
+
+swapTurns :: proc() {
+
+	if turn == globals.teamID.white {
+
+		turn = globals.teamID.black
+
+	} else {
+
+		turn = globals.teamID.white
+
+	}
 
 }
 

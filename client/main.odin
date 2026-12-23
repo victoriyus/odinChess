@@ -8,6 +8,7 @@ import "../shared/gameObjects"
 import "../shared/globals"
 import "draw"
 import "input"
+import "net"
 
 main :: proc() {
 	if !sdl.Init({.VIDEO}) {
@@ -17,6 +18,7 @@ main :: proc() {
 	defer sdl.Quit()
 
 	gameObjects.initBoard()
+	net.init()
 
 	window: ^sdl.Window
 	renderer: ^sdl.Renderer
@@ -64,6 +66,12 @@ main :: proc() {
 				*/
 				if event.key.scancode == .ESCAPE {
 					break main_loop
+				}
+				if event.key.scancode == .P {
+
+					gameLogic.swapTurns()
+
+
 				}
 			case .MOUSE_BUTTON_DOWN:
 				if globals.mouseDown == false {
