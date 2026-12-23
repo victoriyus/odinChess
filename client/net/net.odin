@@ -19,3 +19,9 @@ tcp_client :: proc(ip: string, port: int) {
 	}
 	net.close(sock)
 }
+
+main :: proc() {
+
+	tcp_client("127.0.0.1", 5999)
+
+}

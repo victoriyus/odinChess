@@ -5,7 +5,10 @@ import "../globals"
 import "core:fmt"
 
 @(private)
-getKingMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
+getKingMoves :: proc(
+	piece: gameObjects.Piece,
+	dangerousTilesCheck: bool = false,
+) -> [dynamic][2]int {
 
 	moves: [dynamic][2]int
 	sameTeam: bool
@@ -19,30 +22,37 @@ getKingMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 
 			if inBounds(row, col) {
 
-				if gameObjects.board.tiles[row][col] != nil {
-
-					sameTeam = isSameTeam(piece, row, col)
-				}
-
-				if !sameTeam && !isDangerousTile(piece.team, row, col) {
+				if dangerousTilesCheck {
 
 					append(&moves, {row, col})
-					//fmt.println("appended", row, col)
-				} /*else {
+
+				} else {
+
+					if gameObjects.board.tiles[row][col] != nil {
+
+						sameTeam = isSameTeam(piece, row, col)
+					}
+
+					if !sameTeam && !isDangerousTile(piece.team, row, col) {
+
+						append(&moves, {row, col})
+						//fmt.println("appended", row, col)
+					} /*else {
 
 
-					fmt.println(
-						"can't move king to tile:",
-						row,
-						col,
-						"sameTeam:",
-						sameTeam,
-						"dangerous tile:",
-						isDangerousTile(piece.team, row, col),
-					)
+						fmt.println(
+							"can't move king to tile:",
+							row,
+							col,
+							"sameTeam:",
+							sameTeam,
+							"dangerous tile:",
+							isDangerousTile(piece.team, row, col),
+						)
 
 
-				}*/
+					}*/
+				}
 
 
 			}
@@ -53,7 +63,7 @@ getKingMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 	}
 
 	// Castling
-	if !piece.hasMoved {
+	if !piece.hasMoved && !dangerousTilesCheck {
 
 		row: int
 		safe := true
