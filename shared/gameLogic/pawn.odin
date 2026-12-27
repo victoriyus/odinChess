@@ -23,10 +23,12 @@ getPawnMoves :: proc(piece: gameObjects.Piece) -> [dynamic][2]int {
 
 	if (!piece.hasMoved) {
 
+
 		row = piece.tile[0] + rowOffset * 2
 		col = piece.tile[1]
 
-		if gameObjects.board.tiles[row][col] == nil {
+		if gameObjects.board.tiles[row][col] == nil &&
+		   gameObjects.board.tiles[row - rowOffset][col] == nil {
 
 			if inBounds(row, col) {
 				append(&moves, {row, col})

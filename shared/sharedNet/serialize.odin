@@ -16,8 +16,8 @@ serialize_move :: proc(initialRowCol: [2]int, finalRowCol: [2]int) -> [5]u8 {
 
 }
 
-deserialize_move :: proc(dataBuffer: ^[]u8) -> ([2]u8, [2]u8) {
+deserialize_move :: proc(dataBuffer: ^[]u8) -> ([2]int, [2]int) {
 
-	return {dataBuffer[1], dataBuffer[2]}, {dataBuffer[3], dataBuffer[4]}
+	return {int(dataBuffer[1]), int(dataBuffer[2])}, {int(dataBuffer[3]), int(dataBuffer[4])}
 
 }

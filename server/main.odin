@@ -8,7 +8,9 @@ import "core:fmt"
 import "core:net"
 import "core:thread"
 
-handleMessage :: proc(sock: net.TCP_Socket) {
+whiteTaken := false
+
+handleMessage :: proc(sock: net.TCP_Socket, team: globals.teamID) {
 
 	buffer: [256]u8
 
@@ -34,8 +36,33 @@ handleMessage :: proc(sock: net.TCP_Socket) {
 			if len(received) == 5 {
 				oldTile, newTile := sharedNet.deserialize_move(&received)
 
-				// move logic
+				piece := gameObjects.board.tiles[oldTile[0]][oldTile[1]]
+
+				if piece != nil {
+
+					if piece.team != team || gameLogic.turn != team {
+
+						fmt.println("Invalid move")
+
+					} else {
+
+						if !gameLogic.move(piece, newTile) {
+
+							fmt.println("Invalid move")
+
+
+						} else {
+
+							gameLogic.swapTurns()
+
+						}
+
+					}
+
+				}
+
 				fmt.println("oldTile:", oldTile, "newTile:", newTile)
+
 
 			}
 
@@ -79,7 +106,17 @@ tcp_server :: proc(ip: string, port: int) {
 		}
 
 		fmt.println("Accepted connection")
-		thread.create_and_start_with_poly_data(client, handleMessage)
+
+		if !whiteTaken {
+
+			thread.create_and_start_with_poly_data2(client, globals.teamID.white, handleMessage)
+			whiteTaken = true
+
+		} else {
+
+			thread.create_and_start_with_poly_data2(client, globals.teamID.black, handleMessage)
+
+		}
 
 	}
 	net.close(sock)

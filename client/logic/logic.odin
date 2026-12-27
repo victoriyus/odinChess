@@ -12,6 +12,8 @@ move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 
 		net.sendMove(initialTile, targetTile)
 
+		gameLogic.swapTurns()
+
 		return true
 
 	}
