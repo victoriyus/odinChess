@@ -6,6 +6,7 @@ import sdl "vendor:sdl3"
 import "../shared/gameLogic"
 import "../shared/gameObjects"
 import "../shared/globals"
+import "clientGlobals"
 import "draw"
 import "input"
 import "net"
@@ -44,6 +45,12 @@ main :: proc() {
 
 	draw.init(renderer)
 	//gameObjects.printBoard()
+
+	// Stall until team is received
+	for clientGlobals.teamReceived == false {
+
+
+	}
 
 	main_loop: for {
 

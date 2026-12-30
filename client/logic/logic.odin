@@ -2,7 +2,9 @@ package logic
 
 import "../../shared/gameLogic"
 import "../../shared/gameObjects"
+import "../clientGlobals"
 import "../net"
+import "core:slice"
 
 move :: proc(piece: ^gameObjects.Piece, targetTile: [2]int) -> bool {
 

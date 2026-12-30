@@ -8,6 +8,11 @@ teamID :: enum {
 	black,
 }
 
+teamAsByte := [teamID]u8 {
+	.white = 0,
+	.black = 1,
+}
+
 selectedTile: [2]int
 isSelectedTile := false
 

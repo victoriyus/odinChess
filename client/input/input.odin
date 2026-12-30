@@ -3,6 +3,7 @@ package input
 import "../../shared/gameLogic"
 import "../../shared/gameObjects"
 import "../../shared/globals"
+import "../clientGlobals"
 import "../logic"
 import "core:fmt"
 
@@ -78,15 +79,19 @@ processMouse :: proc(mouseX: f32, mouseY: f32) {
 
 	} else {
 
-		if gameObjects.board.tiles[row][col] != nil &&
-		   gameObjects.board.tiles[row][col].team == gameLogic.turn {
+		if gameObjects.board.tiles[row][col] != nil && clientGlobals.teamReceived {
 
-			globals.isSelectedTile = true
-			globals.selectedTile = {row, col}
+			if gameObjects.board.tiles[row][col].team == gameLogic.turn &&
+			   gameObjects.board.tiles[row][col].team == clientGlobals.assignedTeam {
 
-			gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
-				gameObjects.board.tiles[row][col]^,
-			)
+				globals.isSelectedTile = true
+				globals.selectedTile = {row, col}
+
+				gameLogic.selectedPieceLegalMoves = gameLogic.getPossibleMoves(
+					gameObjects.board.tiles[row][col]^,
+				)
+
+			}
 
 		}
 
