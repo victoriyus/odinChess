@@ -26,8 +26,9 @@ processMouse :: proc(mouseX: f32, mouseY: f32) {
 
 	}
 
-	row := int(mouseY / (globals.window_height / 8))
-	col := int((mouseX - xOffset) / (globals.window_width * 0.75 / 8))
+	row := logic.correctRowOrColByTeam(int(mouseY / (globals.window_height / 8)))
+	col := logic.correctRowOrColByTeam(int((mouseX - xOffset) / (globals.window_width * 0.75 / 8)))
+	//row := int(mouseY / (globals.window_height / 8))
 
 	//fmt.println("row:", row, "col:", col)
 

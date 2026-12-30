@@ -3,6 +3,8 @@ package draw
 import "../../shared/gameLogic"
 import "../../shared/gameObjects"
 import "../../shared/globals"
+import "../clientGlobals"
+import "../logic"
 import "core:fmt"
 import sdl3 "vendor:sdl3"
 import image "vendor:sdl3/image"
@@ -171,12 +173,13 @@ draw :: proc(renderer: ^sdl3.Renderer) {
 
 		if ok {
 
-			//fmt.println("piece image:", piece.image)
-
 			drawRect = {
-				f32(piece.tile[1]) * f32(globals.window_width) * 0.75 / 8 +
+				f32(logic.correctRowOrColByTeam(piece.tile[1])) *
+					f32(globals.window_width) *
+					0.75 /
+					8 +
 				f32(globals.window_width) / 8,
-				f32(piece.tile[0]) * f32(globals.window_height) / 8,
+				f32(logic.correctRowOrColByTeam(piece.tile[0])) * f32(globals.window_height) / 8,
 				f32(globals.window_width) * 0.75 / 8,
 				f32(globals.window_height) / 8,
 			}
@@ -212,8 +215,10 @@ drawSelectedTile :: proc(renderer: ^sdl3.Renderer) {
 		selectedPieceRect.w = globals.window_width * 0.75 / 8
 		selectedPieceRect.h = globals.window_height / 8
 		selectedPieceRect.x =
-			globals.window_width / 8 + selectedPieceRect.w * f32(globals.selectedTile[1])
-		selectedPieceRect.y = selectedPieceRect.h * f32(globals.selectedTile[0])
+			globals.window_width / 8 +
+			selectedPieceRect.w * f32(logic.correctRowOrColByTeam(globals.selectedTile[1]))
+		selectedPieceRect.y =
+			selectedPieceRect.h * f32(logic.correctRowOrColByTeam(globals.selectedTile[0]))
 
 		sdl3.SetRenderDrawColor(renderer, 255, 255, 0, 255)
 		sdl3.RenderFillRect(renderer, &selectedPieceRect)
@@ -231,8 +236,10 @@ drawLegalMoves :: proc(renderer: ^sdl3.Renderer) {
 
 			legalMovesRect.w = globals.window_width * 0.75 / 8
 			legalMovesRect.h = globals.window_height / 8
-			legalMovesRect.x = globals.window_width / 8 + legalMovesRect.w * f32(move[1])
-			legalMovesRect.y = legalMovesRect.h * f32(move[0])
+			legalMovesRect.x =
+				globals.window_width / 8 +
+				legalMovesRect.w * f32(logic.correctRowOrColByTeam(move[1]))
+			legalMovesRect.y = legalMovesRect.h * f32(logic.correctRowOrColByTeam(move[0]))
 
 			sdl3.SetRenderDrawColor(renderer, 255, 255, 255, 255)
 			sdl3.RenderFillRect(renderer, &legalMovesRect)
